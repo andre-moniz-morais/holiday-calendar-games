@@ -38,8 +38,8 @@ function create(canvas: HTMLCanvasElement, api: GameApi) {
   const fx = new Particles();
   const safe = safeAreaInsets();
 
-  // Pick the photo for this day (different photo each time the puzzle comes up).
-  const photo = api.photos.length ? api.photos[(api.day ?? Math.floor(Math.random() * 99)) % api.photos.length] : api.me.head;
+  // Pick a random photo each time the puzzle starts.
+  const photo = api.photos.length ? api.photos[Math.floor(Math.random() * api.photos.length)] : api.me.head;
 
   // Random tab directions for interior edges.
   const hz = Array.from({ length: ROWS }, () => Array.from({ length: COLS }, () => (Math.random() < 0.5 ? 1 : -1)));

@@ -44,7 +44,7 @@ Neste momento as fotos são placeholders. Para pôr fotos verdadeiras:
 
 As fotos originais ficam fora do git. As versões otimizadas só se veem com sessão iniciada.
 
-O puzzle usa uma foto diferente em cada dia em que aparece.
+O puzzle escolhe uma foto ao acaso cada vez que começa.
 
 ## Música de fundo
 
