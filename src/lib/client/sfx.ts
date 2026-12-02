@@ -35,7 +35,9 @@ export function audio(): AudioContext | null {
     master.gain.value = 0.35;
     master.connect(ctx.destination);
   }
-  if (ctx.state === "suspended") void ctx.resume();
+  // iOS leaves the context "interrupted" (not "suspended") after the app was in the background
+  // or a call came in — resume from any state but "running"/"closed".
+  if (ctx.state !== "running" && ctx.state !== "closed") void ctx.resume().catch(() => {});
   return ctx;
 }
 

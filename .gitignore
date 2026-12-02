@@ -46,3 +46,7 @@ next-env.d.ts
 /assets-src/heads3d/
 /assets-src/photos/*
 !/assets-src/photos/.gitkeep
+
+# processed photos are personal too: never in git (the image build picks them up from disk)
+/public/photos/*
+!/public/photos/.gitkeep

@@ -137,6 +137,24 @@ function fadeTo(v: number) {
   }
 }
 
+type AudioSessionType = "auto" | "playback" | "ambient";
+
+/**
+ * iOS audio session. "ambient" is silenced by the Ring/Silent switch (most phones live on silent),
+ * so while the music is on we ask for "playback". With the music off we go back to "ambient":
+ * sound effects then mix with other apps and respect the silent switch.
+ */
+function setSession(type: AudioSessionType) {
+  const session = (navigator as Navigator & { audioSession?: { type: AudioSessionType } }).audioSession;
+  if (session && session.type !== type) {
+    try {
+      session.type = type;
+    } catch {
+      /* ignore */
+    }
+  }
+}
+
 function playNext() {
   if (!tracks?.length || !wantPlaying) return;
   const a = element();
@@ -149,6 +167,7 @@ function playNext() {
 function start() {
   if (!getSettings().music) return;
   wantPlaying = true;
+  setSession("playback");
   if (!tracks) {
     void loadTracks().then((t) => {
       if (t?.length && wantPlaying && (!el || el.paused)) {
@@ -173,6 +192,7 @@ function resume() {
 
 function stop() {
   wantPlaying = false;
+  setSession("ambient");
   if (!el || el.paused) return;
   fadeTo(0);
   const a = el;
@@ -181,9 +201,7 @@ function stop() {
 }
 
 export function installMusic(): () => void {
-  // Mix with other apps (e.g. the user's own music) and respect the silent switch on iOS.
-  const session = (navigator as Navigator & { audioSession?: { type: string } }).audioSession;
-  if (session) session.type = "ambient";
+  setSession(getSettings().music ? "playback" : "ambient");
 
   void loadTracks();
 

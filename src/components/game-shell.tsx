@@ -11,7 +11,7 @@ import { PLAYERS, headSrc, otherPlayer, type PlayerId } from "@/lib/players";
 import { haptic } from "@/lib/client/haptics";
 import { sfx, unlockAudio } from "@/lib/client/sfx";
 import { submitPlay, useAppState, type SubmitOutcome } from "@/lib/client/store";
-import { PHOTOS } from "@/data/photos.generated";
+import { loadPhotoList } from "@/lib/client/photos";
 import { GAME_LOADERS, loadImage } from "@/games/registry";
 import type { GameApi, GameModule } from "@/games/types";
 
@@ -50,7 +50,11 @@ export function GameShell({ gameId, day, preview = false }: { gameId: GameId; da
         loadImage(headSrc(me, 512)),
         loadImage(headSrc(otherPlayer(me), 512)),
       ]);
-      const photos = module.needsPhotos ? await Promise.all(PHOTOS.map((p) => loadImage(p.src))) : [];
+      const photos = module.needsPhotos
+        ? (await Promise.allSettled((await loadPhotoList()).map(loadImage)))
+            .filter((r) => r.status === "fulfilled")
+            .map((r) => r.value)
+        : [];
       if (!alive) return;
       setAssets({ module, heads: { [me]: mine, [otherPlayer(me)]: theirs } as Record<PlayerId, HTMLImageElement>, photos });
       setPhase((p) => (p === "loading" ? "intro" : p));

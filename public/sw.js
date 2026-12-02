@@ -3,7 +3,7 @@
  * - Pages: network-first, falling back to the cached copy when offline.
  * - API calls: always network (the app keeps its own offline copy of the state).
  */
-const VERSION = "natal-v1";
+const VERSION = "natal-v2";
 const STATIC = `${VERSION}-static`;
 const PAGES = `${VERSION}-pages`;
 

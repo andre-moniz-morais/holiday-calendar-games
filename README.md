@@ -37,12 +37,13 @@ npm run dev
 
 ## As vossas fotos (Memórias e Puzzle)
 
-Neste momento as fotos são placeholders. Para pôr fotos verdadeiras:
+As fotos são pessoais e **nunca vão para o git** (nem as originais, nem as otimizadas). Na máquina que serve o site:
 
-1. Põe pelo menos 8 fotos `.jpg`/`.png`/`.webp` em `assets-src/photos/` (fotos HEIC do iPhone têm de ser exportadas para JPG primeiro).
-2. Corre `npm run assets:images`. Isto otimiza as fotos para WebP em `public/photos/` e atualiza `src/data/photos.generated.ts`.
+1. Põe pelo menos 8 fotos `.jpg`/`.png`/`.webp` em `assets-src/photos/` (fotos HEIC do iPhone têm de ser exportadas para JPG primeiro). O nome dos ficheiros não importa.
+2. Corre `npm run assets:images` (fora do container). Isto otimiza as fotos para WebP em `public/photos/`.
+3. `docker compose up -d --build` — o build copia `public/photos/` do disco para a imagem.
 
-As fotos originais ficam fora do git. As versões otimizadas só se veem com sessão iniciada.
+A lista de fotos é lida em tempo de execução por `/api/photos`, e as fotos só se veem com sessão iniciada. Num clone novo sem fotos, `npm run assets:images` gera 8 fotos provisórias.
 
 O puzzle escolhe uma foto ao acaso cada vez que começa.
 
@@ -53,7 +54,7 @@ Põe as músicas em `public/music/` e faz deploy. A app vai buscar a lista a `/a
 - **Formato:** `.m4a` (AAC) a 96–128 kbps é o melhor para iPhone: ficheiros pequenos e boa qualidade. `.mp3` também funciona. Evita `.ogg`/`.opus`, porque o Safari mais antigo não os toca.
 - Tocam baixinho, por ordem aleatória. Nenhuma se repete até terem tocado todas, mesmo entre aberturas da app.
 - Começam no primeiro toque no ecrã (o iOS não deixa tocar áudio antes disso) e podem ser desligadas em Definições → Música.
-- No iPhone respeitam o botão de silêncio e misturam-se com outra música que esteja a tocar.
+- No iPhone tocam mesmo com o telemóvel em silêncio e param outra música que esteja a tocar (como o Spotify). Com a música desligada, os efeitos sonoros voltam a respeitar o botão de silêncio.
 - Os ficheiros só se ouvem com sessão iniciada.
 
 ## Espreitadela antes de dezembro
@@ -116,7 +117,7 @@ git pull
 docker compose up -d --build
 ```
 
-As fotos e as cabeças vão dentro da imagem (`public/`). Depois de mudar fotos com `npm run assets:images`, faz commit dos ficheiros gerados e volta a fazer o build.
+As fotos e as cabeças vão dentro da imagem (`public/`). Depois de mudar fotos com `npm run assets:images`, volta a fazer o build (as fotos não vão para o git).
 
 ### No iPhone
 
